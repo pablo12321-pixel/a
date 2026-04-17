@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Un regalito</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(-45deg, #ffdde1, #ee9ca7, #fff1eb, #ace0f9);
+    background-size: 400% 400%;
+    animation: fondo 10s ease infinite;
+}
+
+@keyframes fondo {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+#caja {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    animation: aparecer 1s ease;
+}
+
+@keyframes aparecer {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+img {
+    width: 200px;
+    border-radius: 15px;
+    margin-top: 10px;
+    transition: transform 0.3s;
+}
+
+img:hover {
+    transform: scale(1.05);
+}
+
+#gift {
+    font-size: 60px;
+    cursor: pointer;
+    animation: flotar 1.5s infinite ease-in-out;
+}
+
+@keyframes flotar {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0); }
+}
+
+#escena2 {
+    display: none;
+    animation: aparecer 1s ease;
+}
+</style>
+
+</head>
+
+<body>
+
+<div id="caja">
+
+    <h1 id="titulo">Holii ine😊</h1>
+    <p id="texto">Tengo un regalito para ti👉👈</p>
+
+    <!-- Gatito inicial -->
+    <img id="gatito1" src="https://i.pinimg.com/736x/95/91/f6/9591f6d18a475b389253fcc0d93e03a5.jpg">
+
+    <!-- Regalo -->
+    <div id="gift" onclick="abrirRegalo()">🎁</div>
+
+    <!-- Segunda escena -->
+    <div id="escena2">
+        <h2>Para ti 😸</h2>
+        <p>Espero que te saque una sonrisa 💕</p>
+        <img src="https://media.tenor.com/N7qY2ad4n7UAAAAM/cat-flowers.gif">
+    </div>
+
+</div>
+
+<script>
+function abrirRegalo() {
+    document.getElementById("gatito1").style.display = "none";
+    document.getElementById("texto").style.display = "none";
+    document.getElementById("titulo").innerText = "Sorpresa 🫣 ";
+
+    document.getElementById("escena2").style.display = "block";
+}
+</script>
+
+</body>
+</html>
